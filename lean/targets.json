@@ -24,6 +24,30 @@
           "value": "这个问题问的是，沿子群格求得的轨道多项式之和，是否保留了足够的信息来恢复整个群的轨道平均。"
         }
       },
+      "review": {
+        "boundary_cases": "The definitions cover zero vertices and trivial groups. Quotient loops enforce the improper-color restriction and duplicate projected edges collapse. At y = 0 all palette colors are unrestricted.",
+        "correspondence": {
+          "conclusion": "The orbital bivariate polynomials of the two actions averaged over the full common group are equal in the two-variable rational polynomial ring.",
+          "correspondence": "Finite vertex labelings preserve adjacency, action cycles and projected edges. Inclusion and exclusion implements the palette rule on these quotients. The two Lean sums give exactly the averages and aggregate in Definition 3.8.",
+          "definitions": "Sections 2.1–2.2 fix generalized proper colorings and the looped orbit quotient. Definition 3.8, equations (7)–(9), fixes the subgroup average, the sum over subgroups and its expanded form.",
+          "hypotheses": "One finite group acts faithfully by automorphisms on each of two arbitrary finite simple undirected graphs. Its two multiorbital bivariate polynomials are assumed equal.",
+          "reviewer": "site-review-1bUV7-ygXxV8XLTy-tK6VCK859poYWB8JJsBltFHq3M",
+          "scope": "The target is the single-group converse at the end of the conclusion. Its conclusion compares orbital polynomials. The neighboring independently stated completeness question compares graph actions up to isomorphism.",
+          "source_statement": "The second paragraph on p. 25 asks whether equality of two multiorbital bivariate chromatic polynomials for a common group implies equality of their orbital counterparts. The end of §1 on p. 4 repeats the question."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite groups, permutations, simple graphs, finsets and polynomial algebra. Gerling’s definitions and the earlier orbital and palette conventions provide the mathematical source.",
+        "domains": "The group has Group and Fintype instances, and n and m range independently over natural numbers. Each graph action is on Fin n or Fin m, with coefficients in the rationals and two formal variables.",
+        "evidence": {
+          "audit_sha256": "fe35a972a5f2efdb00c3e8648a75756deddfec96fc005f43fc7b3856c4e8eb5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ff70a066b6809d96e781f2b0ef912698cc58e299a266cd910c3ee33715a2fbb"
+        },
+        "nonvacuity": "The regular action on an edgeless graph furnishes faithful actions for finite groups. A pair of identical actions satisfies the multiorbital equality hypothesis for these groups.",
+        "preparer": "site-publication-60a36e028cbb95f739d8633b0e06f50f4e33b2ad",
+        "reviewer": "site-review-1bUV7-ygXxV8XLTy-tK6VCK859poYWB8JJsBltFHq3M",
+        "source_sha256": "d5116da0905aa45a0d92301643a1a6525a60b9e0dec4bc3aaf35ffa50eb79c10",
+        "target_digest": "5a97d95ada286e280538bae79587c4ade5c67d9939c15da482e0585b2eec7284"
+      },
       "source": {
         "authors": [
           "Melanie Gerling"
@@ -34,7 +58,7 @@
         "revision": "60a36e028cbb95f739d8633b0e06f50f4e33b2ad",
         "sha256": "d5116da0905aa45a0d92301643a1a6525a60b9e0dec4bc3aaf35ffa50eb79c10"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a97d95ada286e280538bae79587c4ade5c67d9939c15da482e0585b2eec7284"
     }
   }
