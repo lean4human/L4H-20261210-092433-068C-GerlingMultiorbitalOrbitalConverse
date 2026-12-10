@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092433-068C-GerlingMultiorbitalOrbitalConverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group acting faithfully by graph automorphisms on each of two finite simple undirected graphs $\\Gamma_1$ and $\\Gamma_2$. For $g\\in G$, the quotient $\\Gamma_i/g$ has one vertex for each cycle of $g$ on $V(\\Gamma_i)$. Project the edges to the quotient, retaining loops and merging parallel edges.\n\nWrite $P_\\Lambda(x,y)$ for the bivariate chromatic polynomial of a graph $\\Lambda$. For integers $0\\le y\\le x$, it counts colorings with $x$ available colors, of which $y$ are designated proper. An edge may have both vertices assigned the same color only if that color lies outside the designated set. The same rule applies to loops.\n\nThe orbital polynomial for $H\\le G$ and the multiorbital polynomial for $G$ are given by\n$$\n\\begin{aligned}\nOP_{\\Gamma_i,H}(x,y)&=\\frac{1}{|H|}\\sum_{h\\in H}P_{\\Gamma_i/h}(x,y),\\\\\nF_{\\Gamma_i}(G;x,y)&=\\sum_{H\\le G}OP_{\\Gamma_i,H}(x,y).\n\\end{aligned}\n$$\n\nDoes the polynomial identity $F_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)$ always imply the polynomial identity $OP_{\\Gamma_1,G}(x,y)=OP_{\\Gamma_2,G}(x,y)$?",
+          "title": "Gerling’s multiorbital-to-orbital question for bivariate chromatic polynomials",
+          "value": "The question asks whether the sum of the orbital averages over the subgroup lattice retains enough information to recover the average over the full group."
+        },
+        "zh": {
+          "statement": "设同一个有限群 $G$ 分别以图自同构忠实地作用在两个有限无向简单图 $\\Gamma_1$ 和 $\\Gamma_2$ 上。对 $g\\in G$，商图 $\\Gamma_i/g$ 的顶点与 $g$ 在 $V(\\Gamma_i)$ 上的循环一一对应。把原图的边投影到商图，保留自环，并将平行边合并为一条。\n\n记 $P_\\Lambda(x,y)$ 为图 $\\Lambda$ 的二元着色多项式。对整数 $0\\le y\\le x$，其值是以下着色的数目。可用的 $x$ 种颜色中有 $y$ 种被指定为正常颜色。若一条边的两个端点同色，则该颜色必须在指定的颜色集合之外。自环也遵循此规则。\n\n子群 $H\\le G$ 的轨道多项式与 $G$ 的多轨道多项式分别由下式给出\n$$\n\\begin{aligned}\nOP_{\\Gamma_i,H}(x,y)&=\\frac{1}{|H|}\\sum_{h\\in H}P_{\\Gamma_i/h}(x,y),\\\\\nF_{\\Gamma_i}(G;x,y)&=\\sum_{H\\le G}OP_{\\Gamma_i,H}(x,y).\n\\end{aligned}\n$$\n\n多项式恒等式 $F_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)$ 是否总能推出多项式恒等式 $OP_{\\Gamma_1,G}(x,y)=OP_{\\Gamma_2,G}(x,y)$？",
+          "title": "Gerling 的多轨道到轨道二元着色多项式问题",
+          "value": "这个问题问的是，沿子群格求得的轨道多项式之和，是否保留了足够的信息来恢复整个群的轨道平均。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melanie Gerling"
+        ],
+        "locator": "Conclusion, p. 25, the paragraph beginning “Furthermore, the converse relation”. The same question appears in the last paragraph of §1, p. 4, and at the close of the abstract, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Melanie Gerling posed the implication in arXiv:2609.01866v5. The cited TrureTuring declaration refutes it using two faithful actions of the cyclic group of order 20 on a single 56-vertex star.",
+        "revision": "60a36e028cbb95f739d8633b0e06f50f4e33b2ad",
+        "sha256": "d5116da0905aa45a0d92301643a1a6525a60b9e0dec4bc3aaf35ffa50eb79c10"
+      },
+      "state": "preparing",
+      "target_digest": "5a97d95ada286e280538bae79587c4ade5c67d9939c15da482e0585b2eec7284"
+    }
+  }
 }
