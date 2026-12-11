@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group acting faithfully by graph automorphisms on each of two finite simple undirected graphs $\\Gamma_1$ and $\\Gamma_2$.",
+      "id": "faithful-actions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G] (n m : ℕ)\n    (A : GerlingConverseTarget.GraphAction G n) (B : GerlingConverseTarget.GraphAction G m),\n    Function.Injective A.action → Function.Injective B.action →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $g\\in G$, the quotient $\\Gamma_i/g$ has one vertex for each cycle of $g$ on $V(\\Gamma_i)$. Project the edges to the quotient, retaining loops and merging parallel edges.",
+      "id": "orbit-quotient",
+      "lean_fragment": "/-- Identify the vertices in each cycle of the permutation. -/\ndef GerlingConverseTarget.cycleSetoid {n : ℕ} (g : Equiv.Perm (Fin n)) : Setoid (Fin n) :=\n  Relation.EqvGen.setoid (fun u v => g u = v)\n\n/-- Project the edges, retaining loops and collapsing parallel copies. -/\ndef GerlingConverseTarget.quotientEdges {n m : ℕ} (E : Finset (GerlingConverseTarget.Edge (Fin n)))\n    (q : Fin n → Fin m) :\n    Finset (GerlingConverseTarget.Edge (Fin m)) :=\n  E.image (fun e => GerlingConverseTarget.normalized (q e.1) (q e.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P_\\Lambda(x,y)$ for the bivariate chromatic polynomial of a graph $\\Lambda$. For integers $0\\le y\\le x$, it counts colorings with $x$ available colors, of which $y$ are designated proper. An edge may have both vertices assigned the same color only if that color lies outside the designated set. The same rule applies to loops.",
+      "id": "palette-polynomial",
+      "lean_fragment": "/-- Inclusion and exclusion for the events of both endpoints receiving the same proper color. -/\nnoncomputable def GerlingConverseTarget.bivariate {n : ℕ} (E : Finset (GerlingConverseTarget.Edge (Fin n))) :\n    GerlingConverseTarget.Bivariate :=\n  ∑ S ∈ E.powerset, (-1 : GerlingConverseTarget.Bivariate) ^ S.card *\n    Polynomial.X ^ (GerlingConverseTarget.subsetExponent S).1 *\n    (Polynomial.C Polynomial.X) ^ (GerlingConverseTarget.subsetExponent S).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "OP_{\\Gamma_i,H}(x,y)&=\\frac{1}{|H|}\\sum_{h\\in H}P_{\\Gamma_i/h}(x,y),\\\\",
+      "id": "subgroup-orbital-average",
+      "lean_fragment": "noncomputable def GerlingConverseTarget.multiorbital {G : Type} [Group G] [Fintype G] {n : ℕ}\n    (A : GerlingConverseTarget.GraphAction G n) : GerlingConverseTarget.Bivariate := by\n  classical\n  letI : Fintype (Subgroup G) := Fintype.ofInjective SetLike.coe SetLike.coe_injective\n  exact ∑ H : Subgroup G, Polynomial.C (Polynomial.C ((Nat.card H : ℚ)⁻¹)) *\n    ∑ g ∈ univ.filter (· ∈ H), GerlingConverseTarget.cyclePolynomial A.edges (A.action g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_{\\Gamma_i}(G;x,y)&=\\sum_{H\\le G}OP_{\\Gamma_i,H}(x,y).",
+      "id": "subgroup-lattice-sum",
+      "lean_fragment": "  letI : Fintype (Subgroup G) := Fintype.ofInjective SetLike.coe SetLike.coe_injective\n  exact ∑ H : Subgroup G, Polynomial.C (Polynomial.C ((Nat.card H : ℚ)⁻¹)) *\n    ∑ g ∈ univ.filter (· ∈ H), GerlingConverseTarget.cyclePolynomial A.edges (A.action g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equalities are in $\\mathbb{Q}[x,y]$.",
+      "id": "rational-identity-domain",
+      "lean_fragment": "/-- Polynomials in x with coefficients in the rational polynomial ring in y. -/\nabbrev GerlingConverseTarget.Bivariate := Polynomial (Polynomial ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the polynomial identity $F_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)$ always imply the polynomial identity $OP_{\\Gamma_1,G}(x,y)=OP_{\\Gamma_2,G}(x,y)$?",
+      "id": "converse-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G] (n m : ℕ)\n    (A : GerlingConverseTarget.GraphAction G n) (B : GerlingConverseTarget.GraphAction G m),\n    Function.Injective A.action → Function.Injective B.action →\n    GerlingConverseTarget.multiorbital A = GerlingConverseTarget.multiorbital B →\n      GerlingConverseTarget.orbital A = GerlingConverseTarget.orbital B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-60a36e028cbb95f739d8633b0e06f50f4e33b2ad",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the universal implication for two faithful actions of one finite group, using exact polynomial identities and the quotient convention of Definition 3.8.",
+      "credit": "Melanie Gerling posed this question in arXiv:2609.01866v5 on 5 November 2026. The archived TrureTuring refutation cites a separate counterexample to the implication.",
+      "motivation": "Gerling asks whether the sum of the orbital averages over the subgroup lattice determines the orbital polynomial for the full group.",
+      "statement": "Let $G$ be a finite group acting faithfully by graph automorphisms on each of two finite simple undirected graphs $\\Gamma_1$ and $\\Gamma_2$. For $g\\in G$, the quotient $\\Gamma_i/g$ has one vertex for each cycle of $g$ on $V(\\Gamma_i)$. Project the edges to the quotient, retaining loops and merging parallel edges.\n\nWrite $P_\\Lambda(x,y)$ for the bivariate chromatic polynomial of a graph $\\Lambda$. For integers $0\\le y\\le x$, it counts colorings with $x$ available colors, of which $y$ are designated proper. An edge may have both vertices assigned the same color only if that color lies outside the designated set. The same rule applies to loops.\n\nThe orbital polynomial for $H\\le G$ and the multiorbital polynomial for $G$ are given by\n$$\n\\begin{aligned}\nOP_{\\Gamma_i,H}(x,y)&=\\frac{1}{|H|}\\sum_{h\\in H}P_{\\Gamma_i/h}(x,y),\\\\\nF_{\\Gamma_i}(G;x,y)&=\\sum_{H\\le G}OP_{\\Gamma_i,H}(x,y).\n\\end{aligned}\n$$\n\nDoes the polynomial identity $F_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)$ always imply the polynomial identity $OP_{\\Gamma_1,G}(x,y)=OP_{\\Gamma_2,G}(x,y)$?",
+      "title": "Gerling’s multiorbital-to-orbital question for bivariate chromatic polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 目标对同一个有限群的两个忠实图作用陈述全称蕴含，沿用定义 3.8 的商图约定，并使用精确的多项式恒等式。",
+      "credit": "Melanie Gerling 在 2026 年 11 月 5 日的 arXiv:2609.01866v5 中提出此问。TrureTuring 档案另记载了该蕴含的反例。",
+      "motivation": "Gerling 提问，把子群格上各子群的轨道二元着色多项式相加后，能否由所得多项式确定全群的轨道二元着色多项式。",
+      "statement": "设同一个有限群 $G$ 分别以图自同构忠实地作用在两个有限无向简单图 $\\Gamma_1$ 和 $\\Gamma_2$ 上。对 $g\\in G$，商图 $\\Gamma_i/g$ 的顶点与 $g$ 在 $V(\\Gamma_i)$ 上的循环一一对应。把原图的边投影到商图，保留自环，并将平行边合并为一条。\n\n记 $P_\\Lambda(x,y)$ 为图 $\\Lambda$ 的二元着色多项式。对整数 $0\\le y\\le x$，其值是以下着色的数目。可用的 $x$ 种颜色中有 $y$ 种被指定为正常颜色。若一条边的两个端点同色，则该颜色必须在指定的颜色集合之外。自环也遵循此规则。\n\n子群 $H\\le G$ 的轨道多项式与 $G$ 的多轨道多项式分别由下式给出\n$$\n\\begin{aligned}\nOP_{\\Gamma_i,H}(x,y)&=\\frac{1}{|H|}\\sum_{h\\in H}P_{\\Gamma_i/h}(x,y),\\\\\nF_{\\Gamma_i}(G;x,y)&=\\sum_{H\\le G}OP_{\\Gamma_i,H}(x,y).\n\\end{aligned}\n$$\n\n多项式恒等式 $F_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)$ 是否总能推出多项式恒等式 $OP_{\\Gamma_1,G}(x,y)=OP_{\\Gamma_2,G}(x,y)$？",
+      "title": "Gerling 的多轨道到轨道二元着色多项式问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092433-068C-GerlingMultiorbitalOrbitalConverse",
+  "review_scope": {
+    "boundary_cases": "The definitions cover zero vertices and trivial groups. Quotient loops enforce the improper-color restriction and duplicate projected edges collapse. At y = 0 all palette colors are unrestricted.",
+    "correspondence": {
+      "conclusion": "The orbital bivariate polynomials of the two actions averaged over the full common group are equal in the two-variable rational polynomial ring.",
+      "correspondence": "Finite vertex labelings preserve adjacency, action cycles and projected edges. Inclusion and exclusion implements the palette rule on these quotients. The two Lean sums give exactly the averages and aggregate in Definition 3.8.",
+      "definitions": "Sections 2.1–2.2 fix generalized proper colorings and the looped orbit quotient. Definition 3.8, equations (7)–(9), fixes the subgroup average, the sum over subgroups and its expanded form.",
+      "hypotheses": "One finite group acts faithfully by automorphisms on each of two arbitrary finite simple undirected graphs. Its two multiorbital bivariate polynomials are assumed equal.",
+      "reviewer": "site-review-1bUV7-ygXxV8XLTy-tK6VCK859poYWB8JJsBltFHq3M",
+      "scope": "The target is the single-group converse at the end of the conclusion. Its conclusion compares orbital polynomials. The neighboring independently stated completeness question compares graph actions up to isomorphism.",
+      "source_statement": "The second paragraph on p. 25 asks whether equality of two multiorbital bivariate chromatic polynomials for a common group implies equality of their orbital counterparts. The end of §1 on p. 4 repeats the question."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite groups, permutations, simple graphs, finsets and polynomial algebra. Gerling’s definitions and the earlier orbital and palette conventions provide the mathematical source.",
+    "domains": "The group has Group and Fintype instances, and n and m range independently over natural numbers. Each graph action is on Fin n or Fin m, with coefficients in the rationals and two formal variables.",
+    "nonvacuity": "The regular action on an edgeless graph furnishes faithful actions for finite groups. A pair of identical actions satisfies the multiorbital equality hypothesis for these groups.",
+    "preparer": "site-publication-60a36e028cbb95f739d8633b0e06f50f4e33b2ad",
+    "reviewer": "site-review-1bUV7-ygXxV8XLTy-tK6VCK859poYWB8JJsBltFHq3M",
+    "source_sha256": "d5116da0905aa45a0d92301643a1a6525a60b9e0dec4bc3aaf35ffa50eb79c10",
+    "target_digest": "5a97d95ada286e280538bae79587c4ade5c67d9939c15da482e0585b2eec7284"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melanie Gerling"
+    ],
+    "locator": "Conclusion, p. 25, the paragraph beginning “Furthermore, the converse relation”. The same question appears in the last paragraph of §1, p. 4, and at the close of the abstract, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Melanie Gerling posed the implication in arXiv:2609.01866v5. The cited TrureTuring declaration refutes it using two faithful actions of the cyclic group of order 20 on a single 56-vertex star.",
+    "revision": "60a36e028cbb95f739d8633b0e06f50f4e33b2ad",
+    "sha256": "d5116da0905aa45a0d92301643a1a6525a60b9e0dec4bc3aaf35ffa50eb79c10"
+  },
+  "source_digest": "d5116da0905aa45a0d92301643a1a6525a60b9e0dec4bc3aaf35ffa50eb79c10",
+  "sources": {
+    "README.md": {
+      "sha256": "d5116da0905aa45a0d92301643a1a6525a60b9e0dec4bc3aaf35ffa50eb79c10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Algebra.Group.TypeTags.Finite\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup\nimport Mathlib.Tactic.FinCases\nimport Mathlib.Tactic.Push\nimport Mathlib.Tactic.Ring\n\nopen Finset\n\n/-- Use pairs to represent edges, including loops in the orbit quotients. -/\nabbrev GerlingConverseTarget.Edge (V : Type) := V × V\n\n/-- Merge the endpoints of the selected edges to label their components. -/\ndef GerlingConverseTarget.merge {V : Type} [DecidableEq V] (a b v : V) : V :=\n  if v = b then a else v\n\ndef GerlingConverseTarget.representatives {V : Type} [DecidableEq V] :\n    List (GerlingConverseTarget.Edge V) → V → V\n  | [] => id\n  | (u, v) :: es =>\n    let r := GerlingConverseTarget.representatives es\n    fun w => GerlingConverseTarget.merge (r u) (r v) (r w)\n\ndef GerlingConverseTarget.edgeList {n : ℕ} (S : Finset (GerlingConverseTarget.Edge (Fin n))) :\n     List (GerlingConverseTarget.Edge (Fin n)) :=\n  ((List.finRange n).flatMap fun i => (List.finRange n).map (i, ·)).filter (· ∈ S)\n\ndef GerlingConverseTarget.rep {n : ℕ} (S : Finset (GerlingConverseTarget.Edge (Fin n))) :\n     Fin n → Fin n :=\n  GerlingConverseTarget.representatives (GerlingConverseTarget.edgeList S)\n\ndef GerlingConverseTarget.allReps {n : ℕ} (S : Finset (GerlingConverseTarget.Edge (Fin n))) :\n     Finset (Fin n) :=\n  univ.image (GerlingConverseTarget.rep S)\n\ndef GerlingConverseTarget.properReps {n : ℕ} (S : Finset (GerlingConverseTarget.Edge (Fin n))) :\n     Finset (Fin n) :=\n  S.image (fun e => GerlingConverseTarget.rep S e.1)\n\ndef GerlingConverseTarget.subsetExponent {n : ℕ} (S : Finset (GerlingConverseTarget.Edge (Fin n))) :\n     ℕ × ℕ :=\n  ((GerlingConverseTarget.allReps S).card - (GerlingConverseTarget.properReps S).card,\n    (GerlingConverseTarget.properReps S).card)\n\ndef GerlingConverseTarget.normalized {V : Type} [LinearOrder V] (u v : V) : GerlingConverseTarget.Edge V :=\n  (min u v, max u v)\n\ndef GerlingConverseTarget.graph {n : ℕ} (E : Finset (GerlingConverseTarget.Edge (Fin n))) :\n    SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun u v => (u, v) ∈ E)\n\n/-- Store each edge of the simple graph once, in increasing vertex order. -/\nstructure GerlingConverseTarget.GraphAction (G : Type) [Group G] (n : ℕ) where\n  edges : Finset (GerlingConverseTarget.Edge (Fin n))\n  ordered : ∀ e ∈ edges, e.1 < e.2\n  action : G →* Equiv.Perm (Fin n)\n  preserves : ∀ g u v,\n    (GerlingConverseTarget.graph edges).Adj (action g u) (action g v) ↔\n      (GerlingConverseTarget.graph edges).Adj u v\n\n/-- Identify the vertices in each cycle of the permutation. -/\ndef GerlingConverseTarget.cycleSetoid {n : ℕ} (g : Equiv.Perm (Fin n)) : Setoid (Fin n) :=\n  Relation.EqvGen.setoid (fun u v => g u = v)\n\n/-- Project the edges, retaining loops and collapsing parallel copies. -/\ndef GerlingConverseTarget.quotientEdges {n m : ℕ} (E : Finset (GerlingConverseTarget.Edge (Fin n)))\n    (q : Fin n → Fin m) :\n    Finset (GerlingConverseTarget.Edge (Fin m)) :=\n  E.image (fun e => GerlingConverseTarget.normalized (q e.1) (q e.2))\n\n/-- Polynomials in x with coefficients in the rational polynomial ring in y. -/\nabbrev GerlingConverseTarget.Bivariate := Polynomial (Polynomial ℚ)\n\n/-- Inclusion and exclusion for the events of both endpoints receiving the same proper color. -/\nnoncomputable def GerlingConverseTarget.bivariate {n : ℕ} (E : Finset (GerlingConverseTarget.Edge (Fin n))) :\n    GerlingConverseTarget.Bivariate :=\n  ∑ S ∈ E.powerset, (-1 : GerlingConverseTarget.Bivariate) ^ S.card *\n    Polynomial.X ^ (GerlingConverseTarget.subsetExponent S).1 *\n    (Polynomial.C Polynomial.X) ^ (GerlingConverseTarget.subsetExponent S).2\n\n/-- Relabel the orbit vertices by an initial segment of the natural numbers. -/\nnoncomputable def GerlingConverseTarget.cycleLabels {n : ℕ} (g : Equiv.Perm (Fin n)) :\n    Quotient (GerlingConverseTarget.cycleSetoid g) ≃\n      Fin (Nat.card (Quotient (GerlingConverseTarget.cycleSetoid g))) := by\n  letI := Fintype.ofFinite (Quotient (GerlingConverseTarget.cycleSetoid g))\n  exact Fintype.equivFinOfCardEq (Nat.card_eq_fintype_card).symm\n\nnoncomputable def GerlingConverseTarget.cyclePolynomial {n : ℕ} (E : Finset (GerlingConverseTarget.Edge (Fin n)))\n    (g : Equiv.Perm (Fin n)) : GerlingConverseTarget.Bivariate :=\n  GerlingConverseTarget.bivariate\n    (GerlingConverseTarget.quotientEdges E (GerlingConverseTarget.cycleLabels g ∘ Quotient.mk _))\n\n/-- Sum the orbital averages over all subgroups of the acting group. -/\nnoncomputable def GerlingConverseTarget.multiorbital {G : Type} [Group G] [Fintype G] {n : ℕ}\n    (A : GerlingConverseTarget.GraphAction G n) : GerlingConverseTarget.Bivariate := by\n  classical\n  letI : Fintype (Subgroup G) := Fintype.ofInjective SetLike.coe SetLike.coe_injective\n  exact ∑ H : Subgroup G, Polynomial.C (Polynomial.C ((Nat.card H : ℚ)⁻¹)) *\n    ∑ g ∈ univ.filter (· ∈ H), GerlingConverseTarget.cyclePolynomial A.edges (A.action g)\n\n/-- Average the quotient polynomials over the full acting group. -/\nnoncomputable def GerlingConverseTarget.orbital {G : Type} [Group G] [Fintype G] {n : ℕ}\n    (A : GerlingConverseTarget.GraphAction G n) : GerlingConverseTarget.Bivariate :=\n  Polynomial.C (Polynomial.C ((Fintype.card G : ℚ)⁻¹)) *\n    ∑ g : G, GerlingConverseTarget.cyclePolynomial A.edges (A.action g)\n\n/-- The implication asked about on page 25 of arXiv:2609.01866v5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G] (n m : ℕ)\n    (A : GerlingConverseTarget.GraphAction G n) (B : GerlingConverseTarget.GraphAction G m),\n    Function.Injective A.action → Function.Injective B.action →\n    GerlingConverseTarget.multiorbital A = GerlingConverseTarget.multiorbital B →\n      GerlingConverseTarget.orbital A = GerlingConverseTarget.orbital B\n",
+    "state": "preparing",
+    "target_digest": "5a97d95ada286e280538bae79587c4ade5c67d9939c15da482e0585b2eec7284"
+  },
+  "target_id": "proposition"
+}
